@@ -108,6 +108,15 @@
     options = [ "bind" ];
   };
 
+  fileSystems."/var/lib/postgresql" = {
+    device = "/dev/disk/by-uuid/b6bce9f1-3c6c-41a1-a9ff-11ce3832be95";
+    fsType = "btrfs";
+    options = [
+      "compress=zstd:3"
+      "subvol=postgresql"
+    ];
+  };
+
   swapDevices = [
     {
       device = "/dev/disk/by-uuid/9960c888-03d4-4483-af7b-829d88f0e6e1";

@@ -17,6 +17,15 @@
     enable = true;
 
     virtualHosts = {
+      "default" = {
+        default = true;
+        rejectSSL = true;
+
+        locations."/" = {
+          return = "444";
+        };
+      };
+
       "vid.bnjlkanjlowka.xyz" = {
         enableACME = true;
         forceSSL = true;

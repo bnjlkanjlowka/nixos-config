@@ -5,9 +5,9 @@
     enable = true;
     user = "bnjlka";
     settings = {
-      rpc-bind-address = "fd00:30::2";
+      rpc-bind-address = "::";
       rpc-host-whitelist = "torrent*";
-      rpc_whitelist = "fd00:30::*,fd00:20::*,fd00:130::*";
+      rpc_whitelist = "fd00:30::*,fd00:20::*,fd00:130::*,2a05:3580:fe47:e700::*,2a05:3580:fe47:e701::*,192.168.30.*,192.168.20.*,10.0.10.*";
 
       download-dir = "/data";
       incomplete-dir-enabled = false;

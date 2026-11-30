@@ -5,19 +5,14 @@
       { version, hash }:
       prev.proton-ge-bin.overrideAttrs (
         new: old: {
-          __intentionallyOverridingVersion = true;
           steamDisplayName = version;
           pname = builtins.replaceStrings [ "GE-Proton" ] [ "proton-ge-" ] version;
           inherit version;
 
-          passthru.variants = old.passthru.variants // {
-            "x86_64-linux" = {
-              toolName = "${version}-x86_64";
-              src = final.fetchzip {
-                url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${version}/${version}-x86_64.tar.gz";
-                inherit hash;
-              };
-            };
+          toolName = "${version}-x86_64";
+          src = final.fetchzip {
+            url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${version}/${version}-x86_64.tar.gz";
+            inherit hash;
           };
         }
       );
@@ -51,6 +46,16 @@
     proton-ge-11-12 = mk_proton-ge {
       version = "GE-Proton11-12";
       hash = "sha256-i20g9lDz7bR0SXWmvHZHztN4m8AHkcD0/OVGSC4ZzI8=";
+    };
+
+    proton-ge-11-14 = mk_proton-ge {
+      version = "GE-Proton11-14";
+      hash = "sha256-Bru3l0AqrvDl+XYC1dYhmy5XqKP49yFjWVJwZzel60Q=";
+    };
+
+    proton-ge-11-15 = mk_proton-ge {
+      version = "GE-Proton11-15";
+      hash = "sha256-JB9T6eHdrsDPg91IoAdQ9OHpRzGLRj/rSwBkUOF5miw=";
     };
   }
 )

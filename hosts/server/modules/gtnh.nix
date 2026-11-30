@@ -43,12 +43,15 @@ in
       "DUMP_SERVER_PROPERTIES" = "TRUE";
       "EULA" = "TRUE";
       "GTNH_USE_DAILY_BUILD" = "false";
-      "GTNH_PACK_VERSION" = "2.9.0";
+      "GTNH_PACK_VERSION" = "2.9.2";
       "MEMORY" = "12G";
       "TYPE" = "GTNH";
       "USER_API_PROVIDER" = "mojang";
       "GTNH_DELETE_BACKUPS" = "true";
-      "PREFER_IPV6" = "true";
+      #"PREFER_IPV6" = "true";
+      "ENABLE_RCON" = "true";
+      "RCON_PORT" = "25575";
+      "JVM_DD_OPTS" = "fml.queryResult:confirm";
 
       #server properties
       "ONLINE_MODE" = "false";
@@ -58,6 +61,7 @@ in
     };
     environmentFiles = [
       config.sops.secrets.gh-token.path
+      config.sops.secrets.rcon-password.path
     ];
     volumes = [
       "/opt/gtnh:/data:rw"
@@ -138,6 +142,11 @@ in
   sops = {
     secrets.gh-token = {
       sopsFile = ../../../secrets/gtnh/gh-token.env;
+      format = "dotenv";
+    };
+
+    secrets.rcon-password = {
+      sopsFile = ../../../secrets/gtnh/rcon-password.env;
       format = "dotenv";
     };
   };

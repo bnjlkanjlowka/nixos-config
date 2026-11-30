@@ -12,7 +12,7 @@
     enable = true;
     adminCredentialsFile = config.sops.secrets.miniflux-password.path;
     config = {
-      LISTEN_ADDR = "[fd00:30::2]:8081";
+      LISTEN_ADDR = "[::]:8081";
       FETCHER_ALLOW_PRIVATE_NETWORKS = 1;
     };
   };

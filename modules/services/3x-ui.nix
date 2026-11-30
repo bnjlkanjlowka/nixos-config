@@ -32,7 +32,7 @@ in
 
   # Containers
   virtualisation.oci-containers.containers."3xui_app" = {
-    image = "ghcr.io/mhsanaei/3x-ui:v3.11.0";
+    image = "ghcr.io/mhsanaei/3x-ui:v3.12.0";
     environment = {
       "XRAY_VMESS_AEAD_FORCED" = "false";
       "XUI_ENABLE_FAIL2BAN" = "true";

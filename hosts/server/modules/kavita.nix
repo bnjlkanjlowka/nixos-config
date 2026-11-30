@@ -13,7 +13,7 @@
     credentials.token_key = config.sops.secrets.kavita-token.path;
     settings = {
       TokenKey = "@token_key@";
-      IpAddresses = "fd00:30::2";
+      IpAddresses = "::";
     };
   };
 

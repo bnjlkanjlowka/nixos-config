@@ -25,6 +25,11 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
+  boot.kernelParams = [
+    "nvme_core.default_ps_max_latency_us=0"
+    "pcie_aspm=off"
+    "pcie_port_pm=off"
+  ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/03ffd841-c8f9-4326-aa2e-d268e500c94d";

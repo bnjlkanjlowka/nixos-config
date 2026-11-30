@@ -55,6 +55,11 @@
     };
   };
 
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxUse = "50M";
+  };
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -63,10 +68,6 @@
   home-manager = {
     backupFileExtension = "backup";
     users.bnjlka.home.stateVersion = "26.05";
-  };
-
-  services.beesd.filesystems."root" = {
-    spec = "UUID=03ffd841-c8f9-4326-aa2e-d268e500c94d";
   };
 
   # This value determines the NixOS release from which the default

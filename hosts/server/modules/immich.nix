@@ -3,7 +3,7 @@
 {
   services.immich = {
     enable = true;
-    host = "fd00:30::2";
+    host = "::";
     openFirewall = true;
     mediaLocation = "/data/immich";
     # `null` will give access to all devices.

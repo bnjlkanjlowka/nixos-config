@@ -24,6 +24,7 @@
   #fonts
   fonts.packages = with pkgs; [
     nerd-fonts.lilex
+    roboto
   ];
 
   #locale
@@ -121,5 +122,8 @@
     enable = true;
   };
 
-  services.kmscon.enable = true;
+  services.kmscon = {
+    enable = false;
+    config.libseat = false;
+  };
 }

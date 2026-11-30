@@ -8,6 +8,8 @@ let
     proton-ge-11-10
     proton-ge-11-11
     proton-ge-11-12
+    proton-ge-11-14
+    proton-ge-11-15
   ];
 in
 {

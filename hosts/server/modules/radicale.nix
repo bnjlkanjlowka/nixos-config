@@ -10,7 +10,7 @@
         htpasswd_encryption = "bcrypt";
       };
 
-      server.hosts = "[fd00:30::2]:5232";
+      server.hosts = "[::]:5232";
     };
   };
 

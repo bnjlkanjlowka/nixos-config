@@ -2,14 +2,13 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ lib, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
 
-    #./modules/3x-ui.nix
     ./modules/nfs.nix
     ./modules/snapper.nix
     ./modules/navidrome.nix
@@ -21,8 +20,13 @@
     ./modules/rsshub.nix
     ./modules/radicale.nix
     ./modules/gtnh.nix
+    #./modules/sunshine.nix
+    ./modules/firefox-syncserver.nix
 
     ../../modules/desktop/mpv.nix
+    #../../modules/desktop/gnome.nix
+    #../../modules/desktop/ptyxis.nix
+    #../../modules/desktop/firefox.nix
 
     ../../modules/networking
     ../../modules/networking/xray.nix
@@ -55,10 +59,6 @@
           DHCP = "yes";
           IPv6AcceptRA = true;
           IPv6PrivacyExtensions = true;
-        };
-        dhcpV4Config = {
-          UseDNS = true;
-          UseDomains = true;
         };
       };
     };

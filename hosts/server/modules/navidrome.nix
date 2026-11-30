@@ -13,7 +13,7 @@
     environmentFile = config.sops.secrets.lastfm-keys.path;
     settings = {
       MusicFolder = "/data/music";
-      Address = "[fd00:30::2]";
+      Address = "[::]";
     };
   };
 

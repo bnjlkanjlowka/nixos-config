@@ -29,9 +29,6 @@
           destination = "192.168.30.112:1285";
           proto = "tcp";
           sourcePort = 1285;
-          loopbackIPs = [
-            "188.243.72.107"
-          ];
         }
       ];
     };

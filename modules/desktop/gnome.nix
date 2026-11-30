@@ -7,10 +7,6 @@
   services = {
     displayManager = {
       gdm.enable = true;
-      autoLogin = {
-        enable = false;
-        user = "bnjlka";
-      };
     };
     desktopManager.gnome.enable = true;
     gnome.core-apps.enable = false;

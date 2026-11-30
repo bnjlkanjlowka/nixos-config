@@ -18,6 +18,7 @@
 
           hosts = [
             "fd00:30::2 server.spb.lan"
+            "fd00:30::2 firefox-syncserver.spb.lan"
 
             "fd00:30::1 torrent.spb.lan"
 
@@ -41,7 +42,7 @@
         };
 
         dhcp = {
-          active = true;
+          active = false;
           start = "192.168.30.100";
           end = "192.168.30.199";
           router = "192.168.30.1";
@@ -58,9 +59,14 @@
             address = "0.0.0.0";
           };
 
+          ipv6 = {
+            active = true;
+            address = "::";
+          };
+
           sync = {
             active = true;
-            server = "pool.ntp.org";
+            server = "0.ru.pool.ntp.org";
           };
         };
       };
@@ -95,6 +101,7 @@
       allowedUDPPorts = [
         53
         67
+        123
       ];
     };
     "wg0" = {
